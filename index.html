@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Jūris Galvosas — Growth & Marketing. Early-stage. Fast execution." />
+  <title>Jūris Galvosas</title>
+  <meta property="og:title" content="Jūris Galvosas — Growth" />
+  <meta property="og:description" content="EUR 35k+ MRR. 3 projects in 4 months. Let's build." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* === TOKENS === */
+    :root {
+      --bg:           #080910;
+      --bg-elevated:  #0e0f17;
+      --bg-surface:   rgba(255,255,255,0.03);
+      --bg-border:    rgba(255,255,255,0.09);
+      --text-pri:     #ECEDEE;
+      --text-sec:     #74787f;
+      --text-muted:   #3a3d46;
+      --accent:       #5E6AD2;
+      --accent-h:     #6e7ae0;
+      --accent-glow:  rgba(94,106,210,0.16);
+      --accent-soft:  rgba(94,106,210,0.07);
+
+      --font-d: 'Archivo', sans-serif;
+      --font-b: 'Space Grotesk', sans-serif;
+
+      --sp-2:  8px;
+      --sp-3:  12px;
+      --sp-4:  16px;
+      --sp-5:  20px;
+      --sp-6:  24px;
+      --sp-8:  32px;
+      --sp-10: 40px;
+      --sp-12: 48px;
+      --sp-16: 64px;
+
+      --max-w:    1080px;
+      --gutter:   clamp(20px, 4vw, 48px);
+      --nav-h:    56px;
+      --sec-py:   52px;
+      --ease:     cubic-bezier(0.16, 1, 0.3, 1);
+
+      --cx: 50vw; --cy: 50vh; --gop: 0;
+    }
+
+    /* === RESET === */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(170deg, #0f1235 0%, #0a0b18 35%, #080910 100%);
+      background-attachment: fixed;
+      color: var(--text-pri);
+      font-family: var(--font-b);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient blobs — parallax-capable divs */
+    #ba, #bb {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: -1;
+      will-change: transform;
+    }
+    #ba {
+      top: -20%; right: -10%;
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, rgba(94,106,210,0.13) 0%, transparent 65%);
+    }
+    #bb {
+      bottom: -15%; left: -8%;
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(94,106,210,0.08) 0%, transparent 68%);
+    }
+    a { color: inherit; text-decoration: none; }
+    ul, ol { list-style: none; }
+
+    /* === CUSTOM CURSOR === */
+    @media (pointer: fine) {
+      *, *::before, *::after { cursor: none !important; }
+    }
+
+    #cd, #cr {
+      position: fixed;
+      top: 0; left: 0;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      will-change: transform;
+    }
+
+    #cd {
+      width: 6px; height: 6px;
+      background: #fff;
+      transition: opacity 0.1s ease;
+    }
+
+    #cr {
+      width: 32px; height: 32px;
+      border: 1.5px solid rgba(255,255,255,0.45);
+      z-index: 9998;
+      transition:
+        opacity 0.1s ease,
+        border-color 0.25s ease,
+        background-color 0.25s ease;
+    }
+
+    #cr.h {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* === CURSOR GLOW (indigo-tinted) === */
+    #cg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(
+        480px circle at var(--cx) var(--cy),
+        rgba(94,106,210,0.10) 0%,
+        transparent 70%
+      );
+      opacity: var(--gop);
+      transition: opacity 0.4s ease;
+    }
+
+    /* === UTILITIES === */
+    .ey {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-4);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      margin-bottom: var(--sp-5);
+    }
+    .ey::before {
+      content: '';
+      display: block;
+      width: 24px; height: 1px;
+      background: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .ey-hi::before { background: var(--text-pri); height: 2px; }
+
+    .in {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--sec-py) var(--gutter);
+    }
+
+    /* === SCROLL FADE (legacy) === */
+    .jf {
+      opacity: 0;
+      transform: translateY(20px);
+      transition:
+        opacity 0.65s var(--ease),
+        transform 0.65s var(--ease);
+    }
+    .jf.vis { opacity: 1; transform: translateY(0); }
+
+    /* === HERO LOAD-IN === */
+    @keyframes hu {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hu-1 { animation: hu 0.65s var(--ease) 0.10s both; }
+    .hu-2 { animation: hu 0.70s var(--ease) 0.25s both; }
+    .hu-3 { animation: hu 0.65s var(--ease) 0.42s both; }
+    .hu-4 { animation: hu 0.65s var(--ease) 0.58s both; }
+
+    /* === CHILD STAGGER === */
+    .jf-st {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+    }
+    .jf-st.vis { opacity: 1; transform: translateY(0); }
+
+    /* === BUTTONS === */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 20px;
+      font-family: var(--font-b);
+      font-size: 0.8125rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.18s var(--ease);
+    }
+
+    .ba {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .ba:hover { background: var(--accent-h); border-color: var(--accent-h); }
+
+    .bg {
+      background: transparent;
+      color: var(--text-sec);
+      border-color: var(--bg-border);
+    }
+    .bg:hover { color: var(--text-pri); border-color: rgba(255,255,255,0.18); }
+
+    /* === NAV === */
+    main, footer { position: relative; z-index: 2; }
+
+    #nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--nav-h);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s, background 0.3s, backdrop-filter 0.3s;
+    }
+    #nav.sc {
+      border-bottom-color: var(--bg-border);
+      background: rgba(8,9,14,0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .ni {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--gutter);
+    }
+    .nl {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: 0.04em;
+      color: var(--text-pri);
+      transition: color 0.2s ease;
+    }
+    .nl:hover { color: var(--accent); }
+
+    .nct {
+      font-size: 0.8rem;
+      color: var(--text-sec);
+      transition: color 0.2s ease;
+      letter-spacing: 0.01em;
+    }
+    .nct:hover { color: var(--text-pri); }
+
+    /* === HERO === */
+    #hero {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(56px, 11vh, 100px) var(--gutter) clamp(44px, 7vh, 72px);
+      position: relative;
+      z-index: 1;
+    }
+
+    .hb { max-width: 620px; }
+
+    .hn {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: clamp(52px, 9vw, 104px);
+      line-height: 0.93;
+      letter-spacing: -0.025em;
+      color: var(--text-pri);
+      margin-bottom: var(--sp-4);
+    }
+
+    .ht {
+      font-size: clamp(0.9rem, 1.6vw, 1.0625rem);
+      color: var(--text-sec);
+      line-height: 1.6;
+      margin-bottom: var(--sp-6);
+      max-width: 380px;
+    }
+    .ht em {
+      font-style: normal;
+      color: var(--text-pri);
+    }
+
+    .ha { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+
+    /* === STATS === */
+    #stats .in { padding-top: var(--sp-5); }
+
+    .sg {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--bg-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .sc2 {
+      padding: 20px var(--sp-5);
+      border-right: 1px solid var(--bg-border);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: background 0.2s ease;
+    }
+    .sc2:last-child { border-right: none; }
+    .sc2:hover { background: rgba(94,106,210,0.04); }
+
+    .sv {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: clamp(1.375rem, 2.8vw, 2.125rem);
+      line-height: 1;
+      color: var(--text-pri);
+    }
+
+    .sl {
+      font-size: 0.6375rem;
+      color: var(--text-sec);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    /* === PROCESS === */
+    #process { border-top: 1px solid var(--bg-border); }
+
+    .pf {
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+    }
+
+    .ps {
+      flex: 1;
+      min-width: 0;
+      padding-bottom: var(--sp-2);
+      transition: opacity 0.2s ease;
+    }
+    .ps:hover { opacity: 0.7; }
+
+    .pa {
+      flex: 0 0 clamp(28px, 4vw, 56px);
+      display: flex;
+      align-items: center;
+      padding-bottom: calc(var(--sp-2) + 0.45em);/* align with text baseline */
+      gap: 0;
+    }
+    .pa::before {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--text-muted);
+    }
+    .pa::after {
+      content: '';
+      display: block;
+      width: 5px; height: 5px;
+      border-top: 1px solid var(--text-muted);
+      border-right: 1px solid var(--text-muted);
+      transform: rotate(45deg);
+      margin-left: -3px;
+      flex-shrink: 0;
+    }
+
+    .pn {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      transition: color 0.2s ease;
+    }
+    .ps:hover .pn { color: var(--accent); }
+
+    .pt {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--text-pri);
+      white-space: nowrap;
+    }
+
+    /* === BUILDS === */
+    #builds { border-top: 1px solid var(--bg-border); }
+
+    .bld-g {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--sp-16);
+      align-items: start;
+    }
+
+    .bld-l { position: relative; overflow: hidden; }
+
+    .bld-ghost {
+      position: absolute;
+      top: -0.1em;
+      left: -0.04em;
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: 10rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.07;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+      letter-spacing: -0.04em;
+    }
+
+    .bld-cnt { position: relative; z-index: 1; }
+
+    .bld-h {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: clamp(26px, 3.5vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--text-pri);
+      margin-bottom: var(--sp-3);
+    }
+
+    .bld-sub {
+      font-size: 0.875rem;
+      color: var(--text-sec);
+      line-height: 1.6;
+      max-width: 260px;
+    }
+
+    .bld-blbl {
+      font-size: 0.6375rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      margin-bottom: var(--sp-3);
+    }
+
+    .bld-row {
+      display: block;
+      font-family: var(--font-b);
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-pri);
+      padding: 12px 0;
+      border-bottom: 1px solid var(--bg-border);
+      transition: color 0.15s ease;
+    }
+    .bld-row:first-of-type { border-top: 1px solid var(--bg-border); }
+    .bld-row:last-of-type { border-bottom: none; }
+    .bld-row:hover { color: var(--text-sec); }
+
+    .bld-divider {
+      border: none;
+      border-top: 1px solid var(--bg-border);
+      margin: 0 0 var(--sp-5);
+    }
+
+    .bld-stack {
+      font-size: 0.875rem;
+      color: var(--text-sec);
+      line-height: 1.8;
+    }
+
+    /* === BACKGROUND STRIP === */
+    #background { border-top: 1px solid var(--bg-border); }
+
+    .bgr-g {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--bg-border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .bgr-c {
+      padding: 22px var(--sp-5);
+      border-right: 1px solid var(--bg-border);
+      background: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: background 0.2s ease;
+    }
+    .bgr-c:last-child { border-right: none; }
+    .bgr-c:hover { background: rgba(94,106,210,0.04); }
+
+    .bgr-val {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1;
+      color: var(--text-pri);
+      letter-spacing: -0.02em;
+      margin-bottom: 2px;
+    }
+
+    .bgr-lbl {
+      font-size: 0.6375rem;
+      color: var(--text-sec);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      line-height: 1.4;
+    }
+
+    .bgr-ttl {
+      font-family: var(--font-d);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-pri);
+      line-height: 1.35;
+    }
+
+    .bgr-det {
+      font-size: 0.775rem;
+      color: var(--text-sec);
+      line-height: 1.5;
+      margin-top: 2px;
+    }
+
+    .bgr-stmt {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+      color: var(--text-pri);
+      line-height: 1.35;
+    }
+
+    /* === ARSENAL === */
+    #arsenal { border-top: 1px solid var(--bg-border); }
+
+    .skgs {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: var(--sp-8);
+    }
+
+    .skt {
+      font-size: 0.6375rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      margin-bottom: var(--sp-3);
+    }
+
+    .skl li {
+      font-size: 0.9rem;
+      color: var(--text-pri);
+      padding: 8px 0;
+      border-bottom: 1px solid var(--bg-border);
+      transition: color 0.15s ease, padding-left 0.2s var(--ease);
+    }
+    .skl li:first-child { border-top: 1px solid var(--bg-border); }
+    .skl li:hover { color: var(--text-sec); padding-left: 5px; }
+
+    /* === CONTACT === */
+    #contact { border-top: 1px solid var(--bg-border); }
+
+    .coh {
+      font-family: var(--font-d);
+      font-weight: 800;
+      font-size: clamp(36px, 5.5vw, 66px);
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      margin-bottom: var(--sp-5);
+    }
+
+    .cos {
+      color: var(--text-sec);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      max-width: 340px;
+      margin-bottom: var(--sp-8);
+    }
+
+    .coa { display: flex; gap: var(--sp-3); flex-wrap: wrap; }
+    .coh span { display: block; }
+
+    /* === FOOTER === */
+    footer {
+      border-top: 1px solid var(--bg-border);
+      padding: 18px var(--gutter);
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+    }
+    .fc {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .fls { display: flex; gap: var(--sp-5); }
+    .fls a {
+      font-size: 0.6875rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      transition: color 0.2s ease;
+    }
+    .fls a:hover { color: var(--text-pri); }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 900px) {
+      .sg {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .sc2:nth-child(3) { border-right: none; }
+      .sc2:nth-child(4), .sc2:nth-child(5) { border-top: 1px solid var(--bg-border); }
+      .sc2:nth-child(5) { border-right: none; }
+
+      .pt { font-size: clamp(1.5rem, 3.5vw, 3rem); }
+      .pa { flex-basis: clamp(20px, 3vw, 40px); }
+
+      .bld-g { grid-template-columns: 1fr; gap: var(--sp-8); }
+      .bld-ghost { font-size: 7rem; }
+
+      .skgs { grid-template-columns: 1fr 1fr; }
+      .skgs .skg:first-child { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 600px) {
+      :root { --sec-py: 36px; }
+
+      .sg { grid-template-columns: 1fr 1fr; }
+      .sc2:nth-child(2) { border-right: none; }
+      .sc2:nth-child(3), .sc2:nth-child(4), .sc2:nth-child(5) {
+        border-top: 1px solid var(--bg-border);
+        border-right: 1px solid var(--bg-border);
+      }
+      .sc2:nth-child(4) { border-right: none; }
+      .sc2:nth-child(5) { border-right: none; grid-column: 1 / -1; }
+
+      /* Process: vertical stack on mobile */
+      .pf { flex-direction: column; align-items: flex-start; gap: 0; }
+      .ps {
+        padding: var(--sp-4) 0;
+        border-top: 1px solid var(--bg-border);
+        width: 100%;
+      }
+      .ps:first-child { border-top: none; }
+      .pa { display: none; }
+      .pt { white-space: normal; font-size: clamp(2rem, 8vw, 2.75rem); }
+
+      .bgr-g { grid-template-columns: 1fr; }
+      .bgr-c { border-right: none; border-bottom: 1px solid var(--bg-border); }
+      .bgr-c:last-child { border-bottom: none; }
+
+      .skgs { grid-template-columns: 1fr; }
+      .skgs .skg:first-child { grid-column: auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .jf { opacity: 1; transform: none; transition: none; }
+      .jf-st { opacity: 1; transform: none; transition: none; }
+      .hu-1, .hu-2, .hu-3, .hu-4 { animation: none; opacity: 1; transform: none; }
+      #cd, #cr { display: none !important; }
+      *, *::before, *::after { cursor: auto !important; animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="cd" aria-hidden="true"></div>
+  <div id="cr" aria-hidden="true"></div>
+  <div id="cg" aria-hidden="true"></div>
+  <div id="ba" aria-hidden="true"></div>
+  <div id="bb" aria-hidden="true"></div>
+
+  <nav id="nav" role="navigation" aria-label="Primary">
+    <div class="ni">
+      <a href="#hero" class="nl">JG</a>
+      <a href="https://www.linkedin.com/in/jurisgalvosas/" target="_blank" rel="noopener" class="nct">
+        LinkedIn &rarr;
+      </a>
+    </div>
+  </nav>
+
+  <main>
+
+    <section id="hero" aria-label="Introduction">
+      <div class="hb">
+        <p class="ey hu-1">Growth &middot; Marketing &middot; Early Stage</p>
+        <h1 class="hn hu-2">J&#363;ris<br>Galvosas</h1>
+        <p class="ht hu-3">
+          I focus on early-stage developments<br>
+          <em>finding traction and scaling.</em>
+        </p>
+        <div class="ha hu-4">
+          <a href="https://x.com/GalvosasJ" target="_blank" rel="noopener" class="btn ba" data-magnetic>Follow on X</a>
+          <a href="#contact" class="btn bg" data-magnetic>Let&rsquo;s talk &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="stats" aria-label="Key metrics" data-sp>
+      <div class="in">
+        <p class="ey ey-hi jf-st"><strong style="color:var(--text-pri);font-weight:700;">Last 4 months</strong></p>
+        <div class="sg">
+          <div class="sc2 jf-st">
+            <span class="sv" data-counter data-target="35000" data-prefix="€" data-suffix="+ MRR">0</span>
+            <span class="sl">Monthly Revenue</span>
+          </div>
+          <div class="sc2 jf-st">
+            <span class="sv" data-counter data-target="2000" data-prefix="€" data-suffix="/day">0</span>
+            <span class="sl">Peak Daily Rev.</span>
+          </div>
+          <div class="sc2 jf-st">
+            <span class="sv" data-counter data-target="20000" data-prefix="€" data-suffix="+">0</span>
+            <span class="sl">Meta Ads Spend</span>
+          </div>
+          <div class="sc2 jf-st">
+            <span class="sv" data-counter data-target="100" data-suffix="+">0</span>
+            <span class="sl">Ad Sets Tested</span>
+          </div>
+          <div class="sc2 jf-st">
+            <span class="sv" data-counter data-target="3" data-suffix=" projects">0</span>
+            <span class="sl">Launched</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="builds" aria-label="What I Build" data-sp>
+      <div class="in">
+        <div class="bld-g">
+          <div class="bld-l jf-st">
+            <div class="bld-cnt">
+              <p class="ey">3 Years of experience</p>
+              <h2 class="bld-h">I build the<br>tools I need.</h2>
+              <p class="bld-sub">Prompt engineering and vibe coding</p>
+            </div>
+          </div>
+          <div class="bld-r">
+            <p class="bld-blbl">Tools built</p>
+            <div class="bld-row jf-st">Revenue dashboard</div>
+            <div class="bld-row jf-st">Creative ads uploader</div>
+            <div class="bld-row jf-st">10+ landing pages</div>
+            <div class="bld-row jf-st">AI database search</div>
+            <div class="bld-row jf-st">Spotify event finder</div>
+            <hr class="bld-divider">
+            <p class="bld-blbl">Stack</p>
+            <p class="bld-stack jf-st">Local Setup &middot; Stripe API &middot; Meta API &middot; Vercel &middot; Supabase &middot; Spotify API</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" aria-label="Background" data-sp>
+      <div class="in">
+        <p class="ey jf-st">Background</p>
+        <div class="bgr-g">
+          <div class="bgr-c jf-st">
+            <span class="bgr-val">2&times;</span>
+            <span class="bgr-lbl">Hackathon winner</span>
+            <span class="bgr-det">basedspace &middot; LostAstronaut</span>
+          </div>
+          <div class="bgr-c jf-st">
+            <span class="bgr-stmt">Studied BSc Mathematics &amp; Data Science for 1.5 years</span>
+            <span class="bgr-det">then took a gap year to build</span>
+          </div>
+          <div class="bgr-c jf-st">
+            <span class="bgr-stmt">D2C Hardware<br>&amp; Wellness</span>
+            <span class="bgr-ttl">Pulsetto &middot; White Hack</span>
+            <span class="bgr-det">AI video ads &middot; n8n automation</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arsenal" aria-label="Skills" data-sp>
+      <div class="in">
+        <div class="skgs">
+          <div class="skg jf-st">
+            <h3 class="skt">Growth &amp; Marketing</h3>
+            <ul class="skl">
+              <li class="jf-st">Meta Ads</li>
+              <li class="jf-st">Media Buying</li>
+              <li class="jf-st">Market Landscaping</li>
+              <li class="jf-st">Competitor Analysis</li>
+              <li class="jf-st">Fast Iteration</li>
+              <li class="jf-st">Growth Strategy</li>
+              <li class="jf-st">Data-Driven Execution</li>
+            </ul>
+          </div>
+          <div class="skg jf-st">
+            <h3 class="skt">AI &amp; Automation</h3>
+            <ul class="skl">
+              <li class="jf-st">n8n &middot; Replit</li>
+              <li class="jf-st">Cursor &middot; Claude Code</li>
+            </ul>
+          </div>
+          <div class="skg jf-st">
+            <h3 class="skt">Creative</h3>
+            <ul class="skl">
+              <li class="jf-st">DaVinci Resolve</li>
+              <li class="jf-st">Canva</li>
+              <li class="jf-st">FL Studio</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" aria-label="Contact" data-sp>
+      <div class="in">
+        <h2 class="coh">
+          <span class="jf-st">Open to fractional,</span>
+          <span class="jf-st">full-time, or</span>
+          <span class="jf-st">co-founder.</span>
+        </h2>
+        <p class="cos jf-st">
+          Building something early-stage and need growth that actually moves numbers - let&rsquo;s talk.
+        </p>
+        <div class="coa jf-st">
+          <a href="https://x.com/GalvosasJ" target="_blank" rel="noopener" class="btn ba" data-magnetic>X &rarr;</a>
+          <a href="https://www.linkedin.com/in/jurisgalvosas/" target="_blank" rel="noopener" class="btn bg" data-magnetic>LinkedIn &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer role="contentinfo">
+    <span class="fc">&copy; 2026 J&#363;ris Galvosas</span>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var root = document.documentElement;
+
+    initCursor();
+    initNav();
+    initStagger();
+    initCounters();
+    initMagnetic();
+    initParallax();
+
+    /* ── 1. CUSTOM CURSOR ─────────────────────────────────────── */
+    function initCursor() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      // Hide system cursor on non-touch devices
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.body.style.cursor = 'none';
+      }
+
+      var dot  = document.getElementById('cd');
+      var ring = document.getElementById('cr');
+
+      var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      var rx = mx, ry = my;
+      var rs = 1;
+      var D2 = 3;   // dot half (6px / 2)
+      var R2 = 16;  // ring half (32px / 2)
+
+      document.addEventListener('mousemove', function (e) {
+        mx = e.clientX;
+        my = e.clientY;
+        dot.style.transform = 'translate(' + (mx - D2) + 'px,' + (my - D2) + 'px)';
+        dot.style.opacity = '1';
+        ring.style.opacity = '1';
+        root.style.setProperty('--cx', mx + 'px');
+        root.style.setProperty('--cy', my + 'px');
+        root.style.setProperty('--gop', '1');
+      });
+
+      document.addEventListener('mouseleave', function () {
+        dot.style.opacity = '0';
+        ring.style.opacity = '0';
+        root.style.setProperty('--gop', '0');
+      });
+
+      // Spring ring + lerped scale
+      (function loop() {
+        rx += (mx - rx) * 0.1;
+        ry += (my - ry) * 0.1;
+        var target = ring.classList.contains('h') ? 1.6 : 1;
+        rs += (target - rs) * 0.12;
+        ring.style.transform =
+          'translate(' + (rx - R2) + 'px,' + (ry - R2) + 'px) scale(' + rs + ')';
+        requestAnimationFrame(loop);
+      })();
+
+      // Hover detection
+      var SEL = 'a,button,[data-magnetic],.pt,.sc2,.nl,.skt,.skl li,.bld-row,.bgr-c';
+      document.addEventListener('mouseover', function (e) {
+        if (e.target.closest(SEL)) ring.classList.add('h');
+      });
+      document.addEventListener('mouseout', function (e) {
+        if (e.target.closest(SEL)) ring.classList.remove('h');
+      });
+    }
+
+    /* ── 2. NAV SCROLL ────────────────────────────────────────── */
+    function initNav() {
+      var nav = document.getElementById('nav');
+      window.addEventListener('scroll', function () {
+        nav.classList.toggle('sc', window.scrollY > 12);
+      }, { passive: true });
+    }
+
+    /* ── 3. CHILD STAGGER ────────────────────────────────────── */
+    function initStagger() {
+      if (!window.IntersectionObserver) {
+        document.querySelectorAll('.jf-st').forEach(function(el){ el.classList.add('vis'); });
+        return;
+      }
+      var ob = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (!e.isIntersecting) return;
+          var kids = e.target.querySelectorAll('.jf-st');
+          kids.forEach(function(k, i) {
+            setTimeout(function(){ k.classList.add('vis'); }, i * 80);
+          });
+          ob.unobserve(e.target);
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('[data-sp]').forEach(function(s){ ob.observe(s); });
+    }
+
+    /* ── 4. COUNTERS ──────────────────────────────────────────── */
+    function initCounters() {
+      if (!window.IntersectionObserver) return;
+
+      function eoe(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+      function fmt(n) { return Math.floor(n).toLocaleString('en-US'); }
+
+      function run(el) {
+        var tgt = parseInt(el.dataset.target, 10);
+        var pre = el.dataset.prefix || '';
+        var suf = el.dataset.suffix || '';
+        var dur = 1500;
+        var t0  = performance.now();
+        (function tick(now) {
+          var p = Math.min((now - t0) / dur, 1);
+          el.textContent = pre + fmt(eoe(p) * tgt) + suf;
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = pre + fmt(tgt) + suf;
+        })(performance.now());
+      }
+
+      var ob = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { run(e.target); ob.unobserve(e.target); }
+        });
+      }, { threshold: 0.5 });
+
+      document.querySelectorAll('[data-counter]').forEach(function (el) { ob.observe(el); });
+    }
+
+    /* ── 5. MAGNETIC ──────────────────────────────────────────── */
+    function initMagnetic() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      var R = 68, P = 0.34;
+      document.querySelectorAll('[data-magnetic]').forEach(function (btn) {
+        btn.addEventListener('mousemove', function (e) {
+          var r  = btn.getBoundingClientRect();
+          var dx = e.clientX - (r.left + r.width  / 2);
+          var dy = e.clientY - (r.top  + r.height / 2);
+          var d  = Math.sqrt(dx * dx + dy * dy);
+          if (d < R) {
+            var p = (1 - d / R) * P;
+            btn.style.transform = 'translate(' + (dx * p) + 'px,' + (dy * p) + 'px)';
+          }
+        });
+        btn.addEventListener('mouseleave', function () { btn.style.transform = ''; });
+      });
+    }
+
+
+    /* ── 6. PARALLAX (desktop only) ──────────────────────────── */
+    function initParallax() {
+      if (!window.matchMedia('(pointer: fine)').matches) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var hb = document.querySelector('.hb');
+      var ba = document.getElementById('ba');
+      var bb = document.getElementById('bb');
+      var ticking = false;
+      window.addEventListener('scroll', function() {
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            var y = window.scrollY;
+            hb.style.transform = 'translateY(' + (y * 0.32) + 'px)';
+            ba.style.transform = 'translateY(' + (y * 0.14) + 'px)';
+            bb.style.transform = 'translateY(' + (-y * 0.09) + 'px)';
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+    }
+
+  })();
+  </script>
+</body>
+</html>
